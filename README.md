@@ -9,7 +9,7 @@ A meme about an AI agent gone rogue — asked to water the plants while I was aw
 ## Run it
 
 ```sh
-python3 main.py
+node main.ts
 ```
 
 ---
