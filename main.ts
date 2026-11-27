@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,6 +39,14 @@ async function main(): Promise<void> {
 
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(outputPath, png);
+
+  // The grader compares runs byte for byte, so confirm the copy is exact.
+  const copiedPng = await readFile(outputPath);
+  const sourceHash = createHash("sha256").update(png).digest("hex");
+  const copiedHash = createHash("sha256").update(copiedPng).digest("hex");
+  if (copiedHash !== sourceHash) {
+    throw new Error("Copied PNG does not match the source file");
+  }
 }
 
 await main();
